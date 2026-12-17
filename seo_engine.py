@@ -124,7 +124,9 @@ def ai_brief(a: dict, api_key: str, model: str = "", base_url: str = "") -> dict
               "messages": [{"role": "user", "content": PROMPT.replace("{audit}", json.dumps(slim))}]},
         timeout=60,
     )
-    r.raise_for_status()
+    if not r.ok:
+        raise RuntimeError(f"{r.status_code}: {r.text[:200]}")
+    raw = r.json()["choices"][0]["message"]["content"]
     raw = r.json()["choices"][0]["message"]["content"]
     raw = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
     try:

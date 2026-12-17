@@ -7,9 +7,9 @@ st.title("🔎 Cynbit AI SEO Copilot")
 st.caption("Audit any page, then get an AI-written fix list + content brief in seconds.")
 
 with st.sidebar:
-    key = st.text_input("AI API key (optional)", type="password",
-                        value=os.getenv("LLM_API_KEY", ""))
-    st.info("No key? You still get the full rule-based audit + fallback brief.")
+        user_key = st.text_input("AI API key (optional)", type="password")
+        key = user_key or os.getenv("LLM_API_KEY", "")
+        st.info("No key? You still get the full rule-based audit + fallback brief.")
 
 mode = st.radio("Input", ["URL", "Paste HTML"], horizontal=True)
 url, html = "", ""
