@@ -1,22 +1,73 @@
-# Cynbit AI SEO Copilot (Proof of Concept)
+# Cynbit AI SEO Copilot
 
-Audit a page's on-page SEO and get an AI-written fix list and content brief.
-Built for the Cynbit AI/ML Engineer Intern assessment.
+An AI-powered SEO auditing assistant that analyzes web pages and generates actionable SEO recommendations and content briefs.
 
-- `docs/01_AI_Opportunity_Report.md`: opportunity analysis
-- `docs/02_Technical_Approach_Report.md`: models, pipeline, prompts, plan
-- `app.py` Streamlit UI · `seo_engine.py` audit + LLM logic · `tests/` pytest
+## Problem Statement
 
-## Run
-```bash
-pip install -r requirements.txt
-export LLM_API_KEY=your-key        # optional; without it a rule-based brief is used
-export LLM_BASE_URL=https://api.openai.com/v1   # any OpenAI-compatible endpoint
-export LLM_MODEL=gpt-4o-mini
-streamlit run app.py
-pytest
-```
-Sample pages are in `sample/` (use "Paste HTML" mode to try them).
+Businesses and website owners need to identify SEO issues and improve search visibility. Manual SEO audits can be time-consuming and require technical knowledge.
 
-## Deploy free
-Push to GitHub → share.streamlit.io → select repo → set `LLM_API_KEY` in Secrets.
+## Solution
+
+Cynbit AI SEO Copilot automates basic SEO analysis and uses a Large Language Model (LLM) to generate practical optimization recommendations.
+
+## Key Features
+
+- Analyze web pages using a URL or pasted HTML.
+- Calculate an SEO score.
+- Extract important keywords.
+- Detect SEO issues such as missing viewport tags, weak meta descriptions, thin content, missing headings, and structured data.
+- Generate AI-powered SEO recommendations and content briefs.
+- Suggest page titles, meta descriptions, headings, FAQs, and internal links.
+- Download the audit report as JSON.
+- Provide rule-based fallback recommendations when an API key is unavailable.
+
+## Technology Stack
+
+- Python
+- Streamlit
+- BeautifulSoup
+- Requests
+- Groq API
+- Large Language Model (LLM)
+
+## Run Locally
+
+1. Clone the repository:
+
+   `git clone https://github.com/Sivanandinisaravanakumar/cynbit-ai-seo-copilot.git`
+
+2. Install dependencies:
+
+   `pip install -r requirements.txt`
+
+3. Start the application:
+
+   `streamlit run app.py`
+
+4. Enter your Groq API key in the application sidebar to enable AI-generated content briefs.
+
+## Testing
+
+The following functional tests were performed:
+
+- URL-based SEO analysis.
+- HTML-based SEO analysis.
+- SEO issue detection and scoring.
+- AI-generated content brief generation.
+- JSON report download.
+
+## Security
+
+API keys are entered at runtime and should never be committed to GitHub. The `.env` file is excluded through `.gitignore`.
+
+## Repository
+
+https://github.com/Sivanandinisaravanakumar/cynbit-ai-seo-copilot
+
+## Future Improvements
+
+- Competitor SEO analysis.
+- Sitemap crawling.
+- Google Search Console integration.
+- Historical SEO score tracking.
+- Multi-page website auditing.
